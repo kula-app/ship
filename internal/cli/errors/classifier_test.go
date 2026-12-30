@@ -284,7 +284,7 @@ func TestIsCLIUsageErrorMessage_UpstreamAPIErrors(t *testing.T) {
 		},
 		{
 			name:     "pflag invalid empty argument",
-			expected: `invalid argument "" for "--count" flag: strconv.ParseInt: parsing "": invalid syntax`,
+			expected: `invalid argument "" for "--count" flag: must be an integer`,
 			produceError: func() error {
 				flags := newPFlagSet()
 				flags.Int("count", 0, "count")
